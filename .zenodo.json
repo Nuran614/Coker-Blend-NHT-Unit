@@ -1,0 +1,10 @@
+{
+  "title": "Data and code: least-energy operation of a coker-blended naphtha hydrotreater",
+  "upload_type": "software",
+  "description": "Aspen HYSYS dataset (3,991 steady states), HYSYS case, trained ReLU networks, code and result tables of the article 'Optimisation of Straight-Run and Coker-Blended Naphtha Hydrotreating with Machine-Learning Surrogates: Mixed-Integer and Conformal Constraint Learning' (Data-Centric Engineering).",
+  "creators": [
+    {"name": "Huseynov, Nuran", "affiliation": "French-Azerbaijani University (UFAZ)", "orcid": "0009-0001-9879-4018"},
+    {"name": "Salmanova, Nazila", "affiliation": "Azerbaijan State Oil and Industry University", "orcid": "0000-0001-8497-6817"}
+  ],
+  "keywords": ["coker naphtha", "hydrotreating", "Aspen HYSYS", "ReLU surrogate", "conformal prediction", "mixed-integer linear programming"]
+}

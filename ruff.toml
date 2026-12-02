@@ -1,0 +1,44 @@
+# Lint settings for the hydrotreater surrogate project.
+#
+# Without this file ruff runs only its default rules (E4, E7, E9, F). The code was written against a wider set:
+# the `# noqa: B905`, `# noqa: NPY002` and `# noqa: PLW0603` comments in src/ refer to rules the default set does
+# not enable, so ruff reported every one of them as an unused directive. Enabling the rules the code already
+# suppresses makes those comments meaningful and makes `ruff check` reproducible for anyone re-running the study.
+#
+# target-version is py39 because the notebook kernel is Python 3.9. That is also why `zip(..., strict=)` cannot be
+# used and why the B905 suppressions exist.
+target-version = "py39"
+line-length = 127
+
+[lint]
+select = [
+    "E", "W",      # pycodestyle
+    "F",           # pyflakes
+    "I",           # import sorting
+    "UP",          # pyupgrade
+    "B",           # bugbear (includes B905, zip without strict)
+    "C4",          # comprehensions
+    "SIM",         # simplifications
+    "RET",         # return statements
+    "PTH",         # pathlib over os.path
+    "NPY",         # NumPy-specific (includes NPY002, legacy global RNG)
+    "PD",          # pandas-vet
+    "PL",          # pylint (includes PLW0603, global statement)
+    "PERF",        # performance
+    "RUF",         # ruff-specific (includes RUF100, unused noqa)
+    "ISC",         # implicit string concatenation
+    "LOG",         # logging
+    "FURB",        # modernisation
+    "BLE",         # blind except (BLE001, suppressed where NEOS errors have no common base class)
+]
+ignore = [
+    "E501",        # line length is enforced by line-length above, not by this rule's default 79
+    "PLR0913",     # many arguments: the scientific routines legitimately take the full configuration
+    "PLR0915",     # many statements: the pipeline functions are linear and read better in one piece
+    "PLR0917",     # many positional arguments, same reason
+    "PLR2004",     # magic values: physical constants and tolerances are stated inline on purpose
+    "PLR0912",     # many branches
+    "PLC0415",     # imports inside functions: scipy/onnx submodules are imported where they are used
+    "PD011",       # `.values` is deliberate in a few places
+]
+

@@ -1,0 +1,77 @@
+{
+  "created_utc": "2026-11-29T09:13:07+00:00",
+  "assay": "Azeri Light-2016 (AspenTech characterisation, Azerilight_2016.xlsx)",
+  "hysys_version": "Aspen HYSYS Version 12.1 (39.0)",
+  "case_file": "C:\\Users\\lenovo\\Prediction Simulation.hsc",
+  "case_file_sha256": "b31f0dfe54af3ef67ab2e6b5faac6452d3624d9c97310483f1497ca7bc85104a",
+  "design_fingerprint": "c482b4b2b77f1b2b7e108e28eaaaef5cd6a54c5978f3162a52d1ba032b18fe0e",
+  "config": {
+    "num_samples": 4000,
+    "random_seed": 42,
+    "design_candidates": 200,
+    "max_within_slice_correlation": 0.2,
+    "output_path": "C:\\Users\\lenovo\\OneDrive\\S\u0259n\u0259dl\u0259r\\ML\\hysys_validation_raw.csv",
+    "coker_bounds": [
+      5,
+      35
+    ],
+    "h2_hc_bounds": [
+      50.0,
+      225.0
+    ],
+    "temp_bounds": [
+      280.0,
+      310.0
+    ],
+    "pressure_bounds": [
+      2500.0,
+      3500.0
+    ],
+    "purity_bounds": [
+      0.69,
+      0.85
+    ],
+    "idle_timeout_sec": 600.0,
+    "stability_window_sec": 2.5,
+    "inconsistent_timeout_sec": 60.0,
+    "stale_timeout_sec": 15.0,
+    "max_solve_attempts": 3,
+    "retry_pause_sec": 10.0,
+    "heartbeat_interval_sec": 15.0,
+    "resume": true,
+    "assay_name": "Azeri Light-2016 (AspenTech characterisation, Azerilight_2016.xlsx)",
+    "require_extended_cells": true,
+    "preflight": true
+  },
+  "constants": {
+    "sr_flow_baseline_m3_h": 160.0,
+    "standard_molar_volume_sm3_kmol": 23.64434,
+    "co2_emission_factor_kg_per_gj": 57.6,
+    "air_cooler_fan_kw_per_kj_h": 2.120361099316055e-06,
+    "max_outlet_temp_c": 399.0,
+    "furnace_efficiency_bounds_pct": [
+      0.0,
+      100.0
+    ],
+    "recycle_tolerance": 0.001,
+    "recycle_closure_limit": 0.01,
+    "tail_split_start": 0.16,
+    "tail_split_bounds": [
+      0.0001,
+      0.9
+    ],
+    "purity_tolerance": 0.01,
+    "max_purge_solves": 8
+  },
+  "points_file": "C:\\Users\\lenovo\\OneDrive\\S\u0259n\u0259dl\u0259r\\ML\\optimum_points_for_hysys.csv",
+  "points_sha256": "c482b4b2b77f1b2b7e108e28eaaaef5cd6a54c5978f3162a52d1ba032b18fe0e",
+  "purity_tolerance": 0.01,
+  "charge_streams": {
+    "sr_naphtha_sulfur_ppm": 167.018238494758,
+    "sr_naphtha_nitrogen_ppm": 120.8589493103488,
+    "sr_naphtha_std_density_kg_m3": 713.2579207473048,
+    "coker_naphtha_sulfur_ppm": 1305.6781478311832,
+    "coker_naphtha_nitrogen_ppm": 359.7004633469206,
+    "coker_naphtha_std_density_kg_m3": 680.3826248729412
+  }
+}

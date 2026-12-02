@@ -1,0 +1,150 @@
+{
+  "dataset": {
+    "file": "hysys_dataset.csv",
+    "sha256": "2f9839aa66cef5bf9b0eaefd3a16f362d92fe6c879164bff4875f641d42a8c97",
+    "n_dev": 2993,
+    "n_test": 998,
+    "n_train_internal": 2394,
+    "n_validation_internal": 599,
+    "split_file": "splits.npz"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sklearn": "1.6.1",
+    "torch": "2.8.0",
+    "matplotlib": "3.9.4"
+  },
+  "budget": {
+    "max_epochs": 4000,
+    "batch_size": 32,
+    "val_fraction": 0.2,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08
+  },
+  "architectures": {
+    "ReLU": {
+      "config": {
+        "arch": [
+          100
+        ],
+        "lr": 0.001,
+        "wd": 0.001,
+        "cv_macro_nrmse_mean": 0.01853758686152437,
+        "cv_macro_nrmse_sd": 0.0017325067463927878,
+        "cv_macro_r2_mean": 0.9995868649194156,
+        "cv_best_epoch_max": 2986,
+        "selection": "one-standard-error rule (Hastie et al., 2009, section 7.10)",
+        "lowest_error": {
+          "arch": [
+            100
+          ],
+          "lr": 0.001,
+          "wd": 0.001,
+          "cv_macro_nrmse_mean": 0.01853758686152437,
+          "cv_macro_nrmse_se": 0.0007748005712822524
+        },
+        "one_se_threshold": 0.019312387432806624,
+        "grid_searched": {
+          "width": [
+            "50",
+            "100"
+          ],
+          "depth": [
+            "1",
+            "2"
+          ],
+          "lr": [
+            "0.0001",
+            "0.001",
+            "0.01"
+          ],
+          "wd": [
+            "1e-05",
+            "0.0001",
+            "0.001"
+          ]
+        },
+        "max_epochs": 4000,
+        "epoch_grid": [
+          1000,
+          2000,
+          3000,
+          4000,
+          5000,
+          6000
+        ]
+      },
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "selected_seed": 404,
+      "best_val_loss_per_seed": [
+        0.00021119273142817995,
+        0.00026328569921978167,
+        0.00021311959205570492,
+        0.00022400421082226167,
+        0.00018358599513816607
+      ],
+      "best_epoch_per_seed": [
+        3745,
+        3329,
+        3438,
+        3776,
+        3452
+      ]
+    }
+  },
+  "deployed": "mean of all seeds, one ReLU network with the stacked hidden layers (combine_networks)",
+  "holdout": {
+    "ReLU": {
+      "selected_seed": 404,
+      "macro_r2_deployed": 0.9998572033120497,
+      "macro_nrmse_deployed": 0.011072688257839145,
+      "macro_r2_seed_mean": 0.9996957005589934,
+      "macro_r2_seed_sd": 3.542605579191358e-05,
+      "predictions_outside_physical_bounds": {
+        "product_sulfur_ppm": 6,
+        "product_nitrogen_ppm": 11,
+        "product_olefin_vol_pct": 2,
+        "ron_loss": 4,
+        "e_total_kw": 2,
+        "make_up_h2_kmol_h": 0,
+        "hydrogen_loss_kmol_h": 0
+      }
+    }
+  },
+  "uncertainty": {
+    "ReLU": {
+      "tau_95_validation": 0.0154544994442923,
+      "holdout_fraction_spread_le_tau": 0.938877755511022,
+      "holdout_fraction_in_design_domain": 1.0,
+      "spearman_d_vs_spread_holdout": 0.46914355758121523,
+      "median_spread_validation": 0.008220700783529478,
+      "median_spread_holdout": 0.008296380274754994
+    }
+  },
+  "onnx": {
+    "ReLU": {
+      "path": "exported_models/surrogate_relu.onnx",
+      "opset": 14,
+      "operators": [
+        "Gemm",
+        "Relu"
+      ],
+      "dtype": "float64",
+      "n_checked": 998,
+      "max_abs_diff_scaled_units": 6.217248937900877e-15
+    }
+  },
+  "scaling": "scaling_params.json is fitted on the internal training rows and shared by every seed of the ReLU network and its uncertainty model"
+}

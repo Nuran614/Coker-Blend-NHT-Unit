@@ -1,0 +1,19 @@
+# Main pipeline (ML.ipynb, src/, tests/) on macOS or Linux, Python 3.9. Versions are the ones the results were
+# produced with.
+numpy==2.0.2
+pandas==2.3.3
+scipy==1.13.1
+scikit-learn==1.6.1
+joblib==1.5.3          # parallel workers of the grid search and of the Shapley values
+torch==2.8.0
+matplotlib==3.9.4
+onnx==1.19.1
+omlt==1.2.2
+pyomo==6.9.5
+highspy==1.15.1        # local MILP solver of the unit tests; the study itself solves on NEOS with CPLEX
+ipykernel==6.31.0      # runs ML.ipynb in Jupyter
+pytest==8.4.2
+ruff==0.16.7
+
+# WINCOM.py drives Aspen HYSYS through its COM interface and runs only on Windows with HYSYS installed.
+pywin32>=306; platform_system == "Windows"

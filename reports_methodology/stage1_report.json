@@ -1,0 +1,165 @@
+{
+  "dataset": {
+    "file": "hysys_dataset.csv",
+    "sha256": "2f9839aa66cef5bf9b0eaefd3a16f362d92fe6c879164bff4875f641d42a8c97"
+  },
+  "integrity": {
+    "total_raw_samples": 3991,
+    "converged_samples": 3991,
+    "physically_valid_samples": 3991,
+    "missing_values": 0,
+    "infinite_values": 0
+  },
+  "cleaning": {
+    "n_input": 3991,
+    "removed_missing_values": 0,
+    "removed_duplicate_rows": 0,
+    "removed_not_converged": 0,
+    "removed_not_physically_valid": 0,
+    "removed_bed_temperature_rise_negative": 0,
+    "removed_outlet_temperature_above_limit": 0,
+    "removed_input_outside_design_range": 0,
+    "mass_balance_max_fraction": 5.499683e-05,
+    "identity_checks": {
+      "e_total = q_furnace_fuel + w_elec": {
+        "max_abs_diff_kw": 3.637978807091713e-12,
+        "max_excess_over_rounding_kw": -0.004999999996362021,
+        "within_tolerance": true
+      },
+      "w_elec = pumps + fan + compressor": {
+        "max_abs_diff_kw": 0.004999051070342375,
+        "max_excess_over_rounding_kw": -0.005000948929657625,
+        "within_tolerance": true
+      },
+      "q_furnace_fuel = fuel * LHV / 3600": {
+        "max_abs_diff_kw": 0.07095163171106833,
+        "max_excess_over_rounding_kw": -0.0001575172299328187,
+        "within_tolerance": true
+      }
+    },
+    "n_output": 3991
+  },
+  "partition": {
+    "n_dev": 2993,
+    "n_test": 998
+  },
+  "design": {
+    "strata": {
+      "n": 3991,
+      "n_design": 3999,
+      "axes": {
+        "coker_percent": {
+          "unique_values": 31,
+          "points_per_level_min": 127,
+          "points_per_level_max": 129
+        },
+        "h2_hc_ratio": {
+          "unique_values": 3991,
+          "empty_strata_fraction_at_n": 0.002250562640660165,
+          "max_points_per_stratum_at_n": 2
+        },
+        "inlet_temp_c": {
+          "unique_values": 3990,
+          "empty_strata_fraction_at_n": 0.006251562890722681,
+          "max_points_per_stratum_at_n": 2
+        },
+        "reactor_pressure_kpa": {
+          "unique_values": 3991,
+          "empty_strata_fraction_at_n": 0.002000500125031258,
+          "max_points_per_stratum_at_n": 1
+        },
+        "recycle_h2_purity_target": {
+          "unique_values": 3990,
+          "empty_strata_fraction_at_n": 0.008502125531382845,
+          "max_points_per_stratum_at_n": 2
+        }
+      },
+      "is_latin_hypercube_at_n": false,
+      "slices": {
+        "n_slices": 31,
+        "points_per_slice_min": 127,
+        "points_per_slice_max": 129,
+        "empty_strata_fraction_mean": 0.0020630157539384846,
+        "empty_strata_fraction_max": 0.015503875968992248,
+        "largest_gap_mean": 1.9348438273660074,
+        "largest_gap_max": 2.562369999999887,
+        "every_slice_is_latin_hypercube": false
+      }
+    },
+    "space_filling": {
+      "n": 3991,
+      "centred_l2_discrepancy": 0.0003155304200889351,
+      "centred_l2_discrepancy_iid_median": 0.0006171802819240097,
+      "centred_l2_discrepancy_continuous": 5.2524955459266414e-05,
+      "centred_l2_discrepancy_continuous_iid_median": 0.0002546147297028735,
+      "min_pairwise_distance": 0.025088566673741527,
+      "min_pairwise_distance_iid_median": 0.02790029089610195,
+      "n_reference_samples": 20,
+      "blend_levels": 31
+    },
+    "holdout_coverage": {
+      "dev_nn_median": 0.14365386295939628,
+      "dev_nn_p99": 0.2290442778424242,
+      "dev_nn_max": 0.31785482722981095,
+      "test_to_dev_nn_median": 0.14276085202413416,
+      "test_to_dev_nn_max": 0.2805520488875409,
+      "test_beyond_dev_nn_max_fraction": 0.0
+    },
+    "rows_in_design_domain": 3991
+  },
+  "isolation_forest": {
+    "development": {
+      "n": 2993,
+      "s_max": 0.6544482130232607,
+      "s_p95": 0.5482202135336692,
+      "s_median": 0.46159166126937606,
+      "fraction_s_above_0_5": 0.20347477447377213
+    },
+    "holdout": {
+      "n": 998,
+      "s_max": 0.6478019083689666,
+      "s_p95": 0.551350167763965,
+      "s_median": 0.46624256276999276,
+      "fraction_s_above_0_5": 0.2154308617234469
+    },
+    "rows_removed": 0
+  },
+  "mahalanobis": {
+    "d_dev": {
+      "median": 2.191071644488592,
+      "max": 3.9507568269682865
+    },
+    "d_test": {
+      "median": 2.2293592948827703,
+      "max": 3.791506437339617,
+      "fraction_above_dev_max": 0.0
+    },
+    "leverage_dev_max": 0.005550850732923246,
+    "geometry": {
+      "d_max_dev": 3.9507568269682865,
+      "ellipsoid_share_outside_region": 0.849529209274071,
+      "region_share_outside_ellipsoid": 0.05662296863815912,
+      "axis_reach_coker_percent": [
+        -12.306130278847117,
+        52.491897068021856
+      ],
+      "axis_reach_inlet_temp_c": [
+        260.7909258150173,
+        328.98467846162816
+      ],
+      "axis_reach_reactor_pressure_kpa": [
+        1886.6797514420018,
+        4116.737950930201
+      ],
+      "axis_reach_h2_flow_kgmole_h": [
+        -186.4516962475227,
+        2546.4678957797646
+      ],
+      "axis_reach_recycle_h2_purity_tee": [
+        0.6380649641474644,
+        0.9630275637509652
+      ]
+    },
+    "holdout_in_design_domain_fraction": 1.0
+  }
+}

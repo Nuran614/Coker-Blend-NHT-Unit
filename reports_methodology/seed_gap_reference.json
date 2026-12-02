@@ -1,0 +1,6 @@
+{
+  "near_limit_holdout_rows": 129,
+  "chosen_by": "mean of the seeds",
+  "s_gap_ppmw_mean": 5.0777642211538165e-17,
+  "e_real_gap_kw_mean": -9.58847127450529e-13
+}

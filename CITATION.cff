@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these data or this code, please cite the article."
+title: "Data and code: least-energy operation of a coker-blended naphtha hydrotreater"
+authors:
+  - family-names: Huseynov
+    given-names: Nuran
+    orcid: "https://orcid.org/0009-0001-9879-4018"
+    affiliation: "French-Azerbaijani University (UFAZ)"
+  - family-names: Salmanova
+    given-names: Nazila
+    orcid: "https://orcid.org/0000-0001-8497-6817"
+    affiliation: "Azerbaijan State Oil and Industry University"

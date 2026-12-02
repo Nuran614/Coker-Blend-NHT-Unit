@@ -1,0 +1,610 @@
+{
+  "dataset": "hysys_dataset.csv",
+  "dataset_sha256": "2f9839aa66cef5bf9b0eaefd3a16f362d92fe6c879164bff4875f641d42a8c97",
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sklearn": "1.6.1",
+    "torch": "2.8.0",
+    "matplotlib": "3.9.4"
+  },
+  "figures": {
+    "Figure_1_Parity_All_Outputs": {
+      "file": "Figure_1_Parity_All_Outputs.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 89.28,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.8,
+        "rasterised_artists": 0
+      },
+      "targets": [
+        "product_sulfur_ppm",
+        "product_nitrogen_ppm",
+        "product_olefin_vol_pct",
+        "ron_loss",
+        "e_total_kw",
+        "make_up_h2_kmol_h",
+        "hydrogen_loss_kmol_h"
+      ],
+      "model": "mean of the seeds",
+      "metrics_table": "table_holdout_metrics.csv"
+    },
+    "Figure_2_Sobol_by_Coker": {
+      "file": "Figure_2_Sobol_by_Coker.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 95.04,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.8,
+        "rasterised_artists": 0
+      },
+      "drawn": "ReLU",
+      "indices": "sobol_by_coker.csv"
+    },
+    "Figure_3_Conformal_Coverage": {
+      "file": "Figure_3_Conformal_Coverage.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 57.6,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.8,
+        "rasterised_artists": 0
+      },
+      "alpha_k": 0.025,
+      "coverage": "conformal_coverage.csv"
+    },
+    "Figure_4_Optimal_Operation": {
+      "file": "Figure_4_Optimal_Operation.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 89.28,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.6,
+        "rasterised_artists": 0
+      },
+      "n_levels": 31,
+      "ron_loss": "reported, not constrained"
+    },
+    "Figure_5_Optimal_Specifications": {
+      "file": "Figure_5_Optimal_Specifications.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 120.96,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.6,
+        "rasterised_artists": 0
+      },
+      "limits": {
+        "product_sulfur_ppm": 0.5,
+        "product_nitrogen_ppm": 0.5,
+        "product_olefin_vol_pct": 0.45454545454545453
+      }
+    },
+    "Figure_6_Pareto_Front": {
+      "file": "Figure_6_Pareto_Front.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 60.48,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.6,
+        "rasterised_artists": 0
+      },
+      "front": "least E_real per coker share, every limit and the cycle floor met"
+    },
+    "Figure_7_Energy_Before_After": {
+      "file": "Figure_7_Energy_Before_After.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 60.48,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.6,
+        "rasterised_artists": 0
+      },
+      "before": "median and range of the HYSYS runs meeting every limit and the cycle floor",
+      "runs": 101
+    },
+    "Figure_8_HYSYS_Validation": {
+      "file": "Figure_8_HYSYS_Validation.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 60.48,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.6,
+        "rasterised_artists": 0
+      },
+      "points": 27
+    },
+    "Figure_S1_Input_Coverage": {
+      "file": "Figure_S1_Input_Coverage.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 144.0,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.8,
+        "rasterised_artists": 0
+      },
+      "n": 3991,
+      "panels": "every run in each pair of inputs"
+    },
+    "Figure_S2_Correlation_Matrix": {
+      "file": "Figure_S2_Correlation_Matrix.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 123.84,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.4,
+        "rasterised_artists": 0
+      },
+      "n": 2993,
+      "partition": "development",
+      "pearson": {
+        "coker_percent": {
+          "coker_percent": 1.0,
+          "inlet_temp_c": -0.0011,
+          "reactor_pressure_kpa": 0.002,
+          "h2_flow_kgmole_h": 0.291,
+          "recycle_h2_purity_tee": 0.0337,
+          "product_sulfur_ppm": -0.3976,
+          "product_nitrogen_ppm": -0.503,
+          "product_olefin_vol_pct": 0.5409,
+          "ron_loss": 0.9901,
+          "e_total_kw": 0.5841,
+          "make_up_h2_kmol_h": 0.7783,
+          "hydrogen_loss_kmol_h": 0.105
+        },
+        "inlet_temp_c": {
+          "coker_percent": -0.0011,
+          "inlet_temp_c": 1.0,
+          "reactor_pressure_kpa": 0.0273,
+          "h2_flow_kgmole_h": 0.0055,
+          "recycle_h2_purity_tee": -0.0042,
+          "product_sulfur_ppm": -0.6865,
+          "product_nitrogen_ppm": -0.5901,
+          "product_olefin_vol_pct": -0.1168,
+          "ron_loss": -0.0015,
+          "e_total_kw": 0.6696,
+          "make_up_h2_kmol_h": -0.0022,
+          "hydrogen_loss_kmol_h": -0.0047
+        },
+        "reactor_pressure_kpa": {
+          "coker_percent": 0.002,
+          "inlet_temp_c": 0.0273,
+          "reactor_pressure_kpa": 1.0,
+          "h2_flow_kgmole_h": -0.0023,
+          "recycle_h2_purity_tee": 0.1644,
+          "product_sulfur_ppm": -0.1953,
+          "product_nitrogen_ppm": -0.1375,
+          "product_olefin_vol_pct": -0.1343,
+          "ron_loss": -0.0067,
+          "e_total_kw": 0.243,
+          "make_up_h2_kmol_h": -0.1065,
+          "hydrogen_loss_kmol_h": -0.1749
+        },
+        "h2_flow_kgmole_h": {
+          "coker_percent": 0.291,
+          "inlet_temp_c": 0.0055,
+          "reactor_pressure_kpa": -0.0023,
+          "h2_flow_kgmole_h": 1.0,
+          "recycle_h2_purity_tee": -0.5584,
+          "product_sulfur_ppm": -0.354,
+          "product_nitrogen_ppm": -0.3393,
+          "product_olefin_vol_pct": -0.2372,
+          "ron_loss": 0.1608,
+          "e_total_kw": -0.0715,
+          "make_up_h2_kmol_h": 0.702,
+          "hydrogen_loss_kmol_h": 0.7836
+        },
+        "recycle_h2_purity_tee": {
+          "coker_percent": 0.0337,
+          "inlet_temp_c": -0.0042,
+          "reactor_pressure_kpa": 0.1644,
+          "h2_flow_kgmole_h": -0.5584,
+          "recycle_h2_purity_tee": 1.0,
+          "product_sulfur_ppm": 0.092,
+          "product_nitrogen_ppm": 0.0856,
+          "product_olefin_vol_pct": 0.2656,
+          "ron_loss": 0.1066,
+          "e_total_kw": 0.3002,
+          "make_up_h2_kmol_h": -0.0193,
+          "hydrogen_loss_kmol_h": -0.0659
+        },
+        "product_sulfur_ppm": {
+          "coker_percent": -0.3976,
+          "inlet_temp_c": -0.6865,
+          "reactor_pressure_kpa": -0.1953,
+          "h2_flow_kgmole_h": -0.354,
+          "recycle_h2_purity_tee": 0.092,
+          "product_sulfur_ppm": 1.0,
+          "product_nitrogen_ppm": 0.9727,
+          "product_olefin_vol_pct": 0.0407,
+          "ron_loss": -0.3595,
+          "e_total_kw": -0.6034,
+          "make_up_h2_kmol_h": -0.4234,
+          "hydrogen_loss_kmol_h": -0.2346
+        },
+        "product_nitrogen_ppm": {
+          "coker_percent": -0.503,
+          "inlet_temp_c": -0.5901,
+          "reactor_pressure_kpa": -0.1375,
+          "h2_flow_kgmole_h": -0.3393,
+          "recycle_h2_purity_tee": 0.0856,
+          "product_sulfur_ppm": 0.9727,
+          "product_nitrogen_ppm": 1.0,
+          "product_olefin_vol_pct": -0.0945,
+          "ron_loss": -0.4723,
+          "e_total_kw": -0.5895,
+          "make_up_h2_kmol_h": -0.4788,
+          "hydrogen_loss_kmol_h": -0.2108
+        },
+        "product_olefin_vol_pct": {
+          "coker_percent": 0.5409,
+          "inlet_temp_c": -0.1168,
+          "reactor_pressure_kpa": -0.1343,
+          "h2_flow_kgmole_h": -0.2372,
+          "recycle_h2_purity_tee": 0.2656,
+          "product_sulfur_ppm": 0.0407,
+          "product_nitrogen_ppm": -0.0945,
+          "product_olefin_vol_pct": 1.0,
+          "ron_loss": 0.6117,
+          "e_total_kw": 0.3378,
+          "make_up_h2_kmol_h": 0.2632,
+          "hydrogen_loss_kmol_h": -0.2237
+        },
+        "ron_loss": {
+          "coker_percent": 0.9901,
+          "inlet_temp_c": -0.0015,
+          "reactor_pressure_kpa": -0.0067,
+          "h2_flow_kgmole_h": 0.1608,
+          "recycle_h2_purity_tee": 0.1066,
+          "product_sulfur_ppm": -0.3595,
+          "product_nitrogen_ppm": -0.4723,
+          "product_olefin_vol_pct": 0.6117,
+          "ron_loss": 1.0,
+          "e_total_kw": 0.6074,
+          "make_up_h2_kmol_h": 0.7058,
+          "hydrogen_loss_kmol_h": -0.0005
+        },
+        "e_total_kw": {
+          "coker_percent": 0.5841,
+          "inlet_temp_c": 0.6696,
+          "reactor_pressure_kpa": 0.243,
+          "h2_flow_kgmole_h": -0.0715,
+          "recycle_h2_purity_tee": 0.3002,
+          "product_sulfur_ppm": -0.6034,
+          "product_nitrogen_ppm": -0.5895,
+          "product_olefin_vol_pct": 0.3378,
+          "ron_loss": 0.6074,
+          "e_total_kw": 1.0,
+          "make_up_h2_kmol_h": 0.3333,
+          "hydrogen_loss_kmol_h": -0.1417
+        },
+        "make_up_h2_kmol_h": {
+          "coker_percent": 0.7783,
+          "inlet_temp_c": -0.0022,
+          "reactor_pressure_kpa": -0.1065,
+          "h2_flow_kgmole_h": 0.702,
+          "recycle_h2_purity_tee": -0.0193,
+          "product_sulfur_ppm": -0.4234,
+          "product_nitrogen_ppm": -0.4788,
+          "product_olefin_vol_pct": 0.2632,
+          "ron_loss": 0.7058,
+          "e_total_kw": 0.3333,
+          "make_up_h2_kmol_h": 1.0,
+          "hydrogen_loss_kmol_h": 0.7019
+        },
+        "hydrogen_loss_kmol_h": {
+          "coker_percent": 0.105,
+          "inlet_temp_c": -0.0047,
+          "reactor_pressure_kpa": -0.1749,
+          "h2_flow_kgmole_h": 0.7836,
+          "recycle_h2_purity_tee": -0.0659,
+          "product_sulfur_ppm": -0.2346,
+          "product_nitrogen_ppm": -0.2108,
+          "product_olefin_vol_pct": -0.2237,
+          "ron_loss": -0.0005,
+          "e_total_kw": -0.1417,
+          "make_up_h2_kmol_h": 0.7019,
+          "hydrogen_loss_kmol_h": 1.0
+        }
+      },
+      "spearman": {
+        "coker_percent": {
+          "coker_percent": 1.0,
+          "inlet_temp_c": -0.001,
+          "reactor_pressure_kpa": 0.0022,
+          "h2_flow_kgmole_h": 0.2701,
+          "recycle_h2_purity_tee": 0.0358,
+          "product_sulfur_ppm": -0.4147,
+          "product_nitrogen_ppm": -0.5723,
+          "product_olefin_vol_pct": 0.8743,
+          "ron_loss": 0.9914,
+          "e_total_kw": 0.5741,
+          "make_up_h2_kmol_h": 0.8024,
+          "hydrogen_loss_kmol_h": 0.1198
+        },
+        "inlet_temp_c": {
+          "coker_percent": -0.001,
+          "inlet_temp_c": 1.0,
+          "reactor_pressure_kpa": 0.0273,
+          "h2_flow_kgmole_h": 0.0038,
+          "recycle_h2_purity_tee": -0.0042,
+          "product_sulfur_ppm": -0.8163,
+          "product_nitrogen_ppm": -0.7412,
+          "product_olefin_vol_pct": -0.1948,
+          "ron_loss": -0.0022,
+          "e_total_kw": 0.6745,
+          "make_up_h2_kmol_h": 0.0019,
+          "hydrogen_loss_kmol_h": -0.0018
+        },
+        "reactor_pressure_kpa": {
+          "coker_percent": 0.0022,
+          "inlet_temp_c": 0.0273,
+          "reactor_pressure_kpa": 1.0,
+          "h2_flow_kgmole_h": -0.0026,
+          "recycle_h2_purity_tee": 0.1535,
+          "product_sulfur_ppm": -0.2069,
+          "product_nitrogen_ppm": -0.1617,
+          "product_olefin_vol_pct": -0.1709,
+          "ron_loss": -0.006,
+          "e_total_kw": 0.2316,
+          "make_up_h2_kmol_h": -0.0927,
+          "hydrogen_loss_kmol_h": -0.1192
+        },
+        "h2_flow_kgmole_h": {
+          "coker_percent": 0.2701,
+          "inlet_temp_c": 0.0038,
+          "reactor_pressure_kpa": -0.0026,
+          "h2_flow_kgmole_h": 1.0,
+          "recycle_h2_purity_tee": -0.5676,
+          "product_sulfur_ppm": -0.3826,
+          "product_nitrogen_ppm": -0.3899,
+          "product_olefin_vol_pct": -0.1234,
+          "ron_loss": 0.1496,
+          "e_total_kw": -0.0874,
+          "make_up_h2_kmol_h": 0.6714,
+          "hydrogen_loss_kmol_h": 0.8404
+        },
+        "recycle_h2_purity_tee": {
+          "coker_percent": 0.0358,
+          "inlet_temp_c": -0.0042,
+          "reactor_pressure_kpa": 0.1535,
+          "h2_flow_kgmole_h": -0.5676,
+          "recycle_h2_purity_tee": 1.0,
+          "product_sulfur_ppm": 0.0848,
+          "product_nitrogen_ppm": 0.0774,
+          "product_olefin_vol_pct": 0.1941,
+          "ron_loss": 0.103,
+          "e_total_kw": 0.2788,
+          "make_up_h2_kmol_h": -0.031,
+          "hydrogen_loss_kmol_h": -0.1884
+        },
+        "product_sulfur_ppm": {
+          "coker_percent": -0.4147,
+          "inlet_temp_c": -0.8163,
+          "reactor_pressure_kpa": -0.2069,
+          "h2_flow_kgmole_h": -0.3826,
+          "recycle_h2_purity_tee": 0.0848,
+          "product_sulfur_ppm": 1.0,
+          "product_nitrogen_ppm": 0.9812,
+          "product_olefin_vol_pct": -0.0565,
+          "ron_loss": -0.3743,
+          "e_total_kw": -0.7494,
+          "make_up_h2_kmol_h": -0.4633,
+          "hydrogen_loss_kmol_h": -0.2915
+        },
+        "product_nitrogen_ppm": {
+          "coker_percent": -0.5723,
+          "inlet_temp_c": -0.7412,
+          "reactor_pressure_kpa": -0.1617,
+          "h2_flow_kgmole_h": -0.3899,
+          "recycle_h2_purity_tee": 0.0774,
+          "product_sulfur_ppm": 0.9812,
+          "product_nitrogen_ppm": 1.0,
+          "product_olefin_vol_pct": -0.232,
+          "ron_loss": -0.5358,
+          "e_total_kw": -0.7927,
+          "make_up_h2_kmol_h": -0.5724,
+          "hydrogen_loss_kmol_h": -0.2773
+        },
+        "product_olefin_vol_pct": {
+          "coker_percent": 0.8743,
+          "inlet_temp_c": -0.1948,
+          "reactor_pressure_kpa": -0.1709,
+          "h2_flow_kgmole_h": -0.1234,
+          "recycle_h2_purity_tee": 0.1941,
+          "product_sulfur_ppm": -0.0565,
+          "product_nitrogen_ppm": -0.232,
+          "product_olefin_vol_pct": 1.0,
+          "ron_loss": 0.9158,
+          "e_total_kw": 0.4448,
+          "make_up_h2_kmol_h": 0.5179,
+          "hydrogen_loss_kmol_h": -0.2226
+        },
+        "ron_loss": {
+          "coker_percent": 0.9914,
+          "inlet_temp_c": -0.0022,
+          "reactor_pressure_kpa": -0.006,
+          "h2_flow_kgmole_h": 0.1496,
+          "recycle_h2_purity_tee": 0.103,
+          "product_sulfur_ppm": -0.3743,
+          "product_nitrogen_ppm": -0.5358,
+          "product_olefin_vol_pct": 0.9158,
+          "ron_loss": 1.0,
+          "e_total_kw": 0.593,
+          "make_up_h2_kmol_h": 0.7386,
+          "hydrogen_loss_kmol_h": 0.0172
+        },
+        "e_total_kw": {
+          "coker_percent": 0.5741,
+          "inlet_temp_c": 0.6745,
+          "reactor_pressure_kpa": 0.2316,
+          "h2_flow_kgmole_h": -0.0874,
+          "recycle_h2_purity_tee": 0.2788,
+          "product_sulfur_ppm": -0.7494,
+          "product_nitrogen_ppm": -0.7927,
+          "product_olefin_vol_pct": 0.4448,
+          "ron_loss": 0.593,
+          "e_total_kw": 1.0,
+          "make_up_h2_kmol_h": 0.3314,
+          "hydrogen_loss_kmol_h": -0.1727
+        },
+        "make_up_h2_kmol_h": {
+          "coker_percent": 0.8024,
+          "inlet_temp_c": 0.0019,
+          "reactor_pressure_kpa": -0.0927,
+          "h2_flow_kgmole_h": 0.6714,
+          "recycle_h2_purity_tee": -0.031,
+          "product_sulfur_ppm": -0.4633,
+          "product_nitrogen_ppm": -0.5724,
+          "product_olefin_vol_pct": 0.5179,
+          "ron_loss": 0.7386,
+          "e_total_kw": 0.3314,
+          "make_up_h2_kmol_h": 1.0,
+          "hydrogen_loss_kmol_h": 0.653
+        },
+        "hydrogen_loss_kmol_h": {
+          "coker_percent": 0.1198,
+          "inlet_temp_c": -0.0018,
+          "reactor_pressure_kpa": -0.1192,
+          "h2_flow_kgmole_h": 0.8404,
+          "recycle_h2_purity_tee": -0.1884,
+          "product_sulfur_ppm": -0.2915,
+          "product_nitrogen_ppm": -0.2773,
+          "product_olefin_vol_pct": -0.2226,
+          "ron_loss": 0.0172,
+          "e_total_kw": -0.1727,
+          "make_up_h2_kmol_h": 0.653,
+          "hydrogen_loss_kmol_h": 1.0
+        }
+      }
+    },
+    "Figure_S3_Learning_Curves": {
+      "file": "Figure_S3_Learning_Curves.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 63.36,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.5,
+        "rasterised_artists": 0
+      },
+      "relu": {
+        "best_epoch": 3452,
+        "epochs_run": 4000,
+        "best_val_loss": 0.00018358599513816607
+      }
+    },
+    "Figure_S4_ReLU_Network": {
+      "file": "Figure_S4_ReLU_Network.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 86.4,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.4,
+        "rasterised_artists": 0
+      },
+      "hidden_layers": {
+        "ReLU": [
+          100
+        ]
+      }
+    },
+    "Figure_S5_Hyperparameter_Search": {
+      "file": "Figure_S5_Hyperparameter_Search.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 64.8,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.6,
+        "rasterised_artists": 0
+      },
+      "table": "hpo_relu.csv"
+    },
+    "Figure_S6_Extrapolation_Tradeoff": {
+      "file": "Figure_S6_Extrapolation_Tradeoff.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 111.3,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.6,
+        "rasterised_artists": 0
+      },
+      "hysys_points": 10
+    },
+    "Figure_S7_SHAP_All_Outputs": {
+      "file": "Figure_S7_SHAP_All_Outputs.pdf",
+      "compliance": {
+        "width_mm": 144.0,
+        "height_mm": 172.8,
+        "text_sizes_pt": [
+          9.0
+        ],
+        "nested_subscripts": 0,
+        "min_line_width_pt": 0.6,
+        "rasterised_artists": 0
+      },
+      "targets": [
+        "product_sulfur_ppm",
+        "product_nitrogen_ppm",
+        "product_olefin_vol_pct",
+        "ron_loss",
+        "e_total_kw",
+        "make_up_h2_kmol_h",
+        "hydrogen_loss_kmol_h"
+      ],
+      "explained_rows": "holdout",
+      "axes": [
+        "coker_percent",
+        "h2_hc_ratio",
+        "inlet_temp_c",
+        "reactor_pressure_kpa",
+        "recycle_h2_purity_tee"
+      ],
+      "values": "shap_values.npz"
+    }
+  }
+}

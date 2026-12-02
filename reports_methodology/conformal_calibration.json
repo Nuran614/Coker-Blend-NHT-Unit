@@ -1,0 +1,47 @@
+{
+  "ReLU": {
+    "alpha_k": 0.025,
+    "q_hat": [
+      3.02634447597127,
+      2.53392899119088,
+      2.378413054428364
+    ],
+    "norm": [
+      0.005222477548143687,
+      0.00467158790709243,
+      0.005824282849201779
+    ],
+    "outputs": [
+      "product_sulfur_ppm",
+      "product_nitrogen_ppm",
+      "product_olefin_vol_pct"
+    ],
+    "n_calibration": 499,
+    "u_fitted_to": "training residuals",
+    "u_best_epoch": 357,
+    "u_reused_from_file": true,
+    "u_file": "exported_models/uncertainty_relu.npz",
+    "onnx": {
+      "path": "exported_models/uncertainty_relu.onnx",
+      "opset": 14,
+      "operators": [
+        "Gemm",
+        "Relu"
+      ],
+      "dtype": "float64",
+      "n_checked": 998,
+      "max_abs_diff_scaled_units": 3.9968028886505635e-15
+    },
+    "floor": [
+      0.001828026256746994,
+      0.0016463373614005036,
+      0.002153237747653406
+    ],
+    "normalization_gamma": 0.5,
+    "u_zero_share_calibration": [
+      0.014028056112224449,
+      0.028056112224448898,
+      0.002004008016032064
+    ]
+  }
+}
