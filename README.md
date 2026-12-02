@@ -34,12 +34,8 @@ Cell 6 sends the optimisation problems to CPLEX on the NEOS server, which needs 
 `export NEOS_EMAIL=you@example.org` before starting Jupyter. The analysis needs no HYSYS licence. Only `WINCOM.py` and
 `HYSYS_RESIM.py` do, and they run on Windows.
 
-## Citation
-
-See `CITATION.cff`.
-
 ## Licence
 
 Code (`*.py`, `ML.ipynb`, `src/`, `analysis/`, `tests/`): MIT, see `LICENSE`. Data, HYSYS case, networks and
 result tables (`data/`, `hysys_case/`, `exported_models/`, `reports_methodology/`): CC BY 4.0, see `LICENSE-DATA`.
-Use of the data requires citation as given in `CITATION.cff`.
+Use of the data requires citation of this repository.
