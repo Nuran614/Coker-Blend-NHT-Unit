@@ -1,5 +1,7 @@
 # Least-energy operation of a coker-blended naphtha hydrotreater
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24748338.svg)](https://doi.org/10.5281/zenodo.24748338)
+
 Data and code for a study of an existing naphtha hydrotreater that takes coker naphtha into its feed. For each coker
 share, a neural-network surrogate of an Aspen HYSYS flowsheet finds the inlet temperature, pressure, hydrogen flow and
 recycle purity that use the least energy while the reformer feed stays within its sulfur, nitrogen and olefin limits and
