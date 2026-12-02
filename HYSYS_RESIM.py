@@ -33,7 +33,7 @@ from WINCOM import (  # noqa: E402
 )
 
 POINTS_NAME = "optimum_points_for_hysys.csv"
-OUTPUT = HERE / "hysys_validation_raw.csv"
+OUTPUT = HERE / "data" / "hysys_validation_raw.csv"
 # An optimum fixes the purity the purge reaches, so the purge search aims closer than for the corpus (0.03).
 PURITY_TOLERANCE = 0.01
 MAX_PURGE_SOLVES = 8

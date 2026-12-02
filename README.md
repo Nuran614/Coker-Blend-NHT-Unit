@@ -1,25 +1,23 @@
-# Data and code: least-energy operation of a coker-blended naphtha hydrotreater
+# Least-energy operation of a coker-blended naphtha hydrotreater
 
-This repository holds the data, trained networks, code and results of the article "Optimisation of Straight-Run and
-Coker-Blended Naphtha Hydrotreating with Machine-Learning Surrogates: Mixed-Integer and Conformal Constraint Learning"
-(N. Huseynov and N. Salmanova, Data-Centric Engineering). Releases are archived on Zenodo, which gives each release a DOI. The
-folder has the layout the code expects, so the notebook runs from here without changes.
+Data and code for a study of an existing naphtha hydrotreater that takes coker naphtha into its feed. For each coker
+share, a neural-network surrogate of an Aspen HYSYS flowsheet finds the inlet temperature, pressure, hydrogen flow and
+recycle purity that use the least energy while the reformer feed stays within its sulfur, nitrogen and olefin limits and
+the catalyst lasts at least three years.
+
+![Workflow of the study](docs/workflow.png)
 
 ## Contents
 
 | Path | Content |
 |---|---|
-| `hysys_dataset.csv` | 3,991 converged Aspen HYSYS 12.1 steady states (sliced Latin hypercube, 31 blends of 5–35 vol% coker) |
-| `hysys_cleaned_dataset.csv` | the same runs after the deterministic checks, with the corrected make-up hydrogen |
-| `hysys_dataset_rejects.csv` | the 8 design points that did not converge |
-| `hysys_dataset_provenance.json` | design settings, HYSYS version and file hashes |
-| `hysys_validation_raw.csv`, `hysys_validation_raw_provenance.json` | HYSYS re-simulation of the optima |
-| `hysys_case/` | the Aspen HYSYS case of the unit |
-| `exported_models/` | the five trained networks, their mean as one network (PyTorch and ONNX), the error network, scaling and data split |
-| `reports_methodology/` | every result table the article quotes |
-| `ML.ipynb` | the pipeline: Cells 1–6 compute, Cell 7 draws the figures |
+| `data/` | 3,991 converged HYSYS steady states (`hysys_dataset.csv`), the same runs after cleaning (`hysys_cleaned_dataset.csv`), the 8 runs that did not converge, the HYSYS re-simulation of the optima, and the provenance files |
+| `hysys_case/` | the Aspen HYSYS 12.1 case of the unit |
+| `exported_models/` | the five trained networks, their mean as one network (PyTorch and ONNX), the error network, the scaling and the data split |
+| `reports_methodology/` | the result tables: accuracy, coverage, sensitivity, optima, fronts, re-simulation |
+| `ML.ipynb` | the pipeline: Cells 1 to 6 compute, Cell 7 draws the figures |
 | `src/`, `analysis/`, `tests/` | the code the notebook calls, the checks run after it, and the tests |
-| `WINCOM.py`, `HYSYS_RESIM.py` | scripts that ran HYSYS through COM to make the dataset and to re-simulate the optima (Windows, HYSYS licence) |
+| `WINCOM.py`, `HYSYS_RESIM.py` | the scripts that drove HYSYS to make the dataset and to re-simulate the optima |
 
 ## Running
 
@@ -31,11 +29,15 @@ pip install -r requirements.txt
 python -m pytest tests/ -q
 ```
 
-Open `ML.ipynb` and run Cells 1–7. Saved networks and results are reused while data and code are unchanged. Cell 6
-sends the optimisation problems to CPLEX on the NEOS server and needs a contact e-mail:
-`export NEOS_EMAIL=you@example.org` before starting Jupyter. Reproducing the analysis needs no HYSYS licence; only
-`WINCOM.py` and `HYSYS_RESIM.py` do.
+Then open `ML.ipynb` and run Cells 1 to 7. Saved networks and results are reused while the data and code are unchanged.
+Cell 6 sends the optimisation problems to CPLEX on the NEOS server, which needs a contact e-mail: run
+`export NEOS_EMAIL=you@example.org` before starting Jupyter. The analysis needs no HYSYS licence. Only `WINCOM.py` and
+`HYSYS_RESIM.py` do, and they run on Windows.
+
+## Citation
+
+See `CITATION.cff`. The DOI of each release is on Zenodo.
 
 ## Licence
 
-To be chosen by the authors before upload.
+To be added.

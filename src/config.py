@@ -161,8 +161,8 @@ class ProcessConfig:
 @dataclass(frozen=True)
 class PipelinePaths:
     """Input file, cleaned corpus and output folders, relative to the project root."""
-    raw_data_path: str = "hysys_dataset.csv"
-    clean_data_path: str = "hysys_cleaned_dataset.csv"
+    raw_data_path: str = "data/hysys_dataset.csv"
+    clean_data_path: str = "data/hysys_cleaned_dataset.csv"
     figures_dir: str = "manuscript/figures"
     models_dir: str = "exported_models"
     reports_dir: str = "reports_methodology"

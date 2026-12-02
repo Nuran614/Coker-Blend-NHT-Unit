@@ -68,7 +68,7 @@ profile = pd.DataFrame(rows)
 profile.to_csv(reports / "pressure_profile_by_level.csv", index=False)
 
 # HYSYS: along a line of constant S, dE/dP = E_P - E_T * (lnS_P / lnS_T) when T compensates, and likewise with F.
-df = pd.read_csv(root / "hysys_cleaned_dataset.csv")
+df = pd.read_csv(root / "data" / "hysys_cleaned_dataset.csv")
 df["e_real_kw"] = df["e_total_kw"] + hydrogen_energy_kw(df["make_up_h2_kmol_h"], df["hydrogen_loss_kmol_h"], config)
 eff = []
 for w, g in df.groupby("coker_percent"):

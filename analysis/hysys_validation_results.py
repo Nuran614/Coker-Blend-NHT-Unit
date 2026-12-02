@@ -30,7 +30,7 @@ def convert(raw: pd.DataFrame, config: ProcessConfig) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    raw = pd.read_csv(root / "hysys_validation_raw.csv")
+    raw = pd.read_csv(root / "data" / "hysys_validation_raw.csv")
     result = convert(raw, ProcessConfig())
     out = root / "reports_methodology" / "hysys_validation_results.csv"
     result.to_csv(out, index=False)

@@ -1,7 +1,6 @@
 # Aspen HYSYS case
 
-`Prediction Simulation.hsc` is the Aspen HYSYS 12.1 case of the naphtha hydrotreater. Table 2 of the article lists its
-main settings.
+`Prediction Simulation.hsc` is the Aspen HYSYS 12.1 case of the naphtha hydrotreater.
 
 The dataset and the re-simulation were run with a case of the same name whose SHA-256 was
 `b31f0dfe54af3ef67ab2e6b5faac6452d3624d9c97310483f1497ca7bc85104a` (`hysys_dataset_provenance.json`,

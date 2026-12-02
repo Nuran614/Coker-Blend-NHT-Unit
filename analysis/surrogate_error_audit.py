@@ -39,7 +39,7 @@ chose_ensemble = np.allclose(predict(ensemble, opt[params["input_cols"]].to_nump
                              opt["e_total_kw"], atol=1e-3)
 deployed = ensemble if chose_ensemble else run.models[run.selected]
 others = list(range(len(run.models))) if chose_ensemble else [k for k in range(len(run.models)) if k != run.selected]
-df = pd.read_csv(root / "hysys_cleaned_dataset.csv")
+df = pd.read_csv(root / "data" / "hysys_cleaned_dataset.csv")
 test = np.load(root / "exported_models" / "splits.npz")["test_idx"]
 x, y = df[in_cols].to_numpy(float), df[out_cols].to_numpy(float)
 

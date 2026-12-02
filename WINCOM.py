@@ -164,7 +164,7 @@ class SamplingConfig:
     # Best of 200 candidates on the maximin distance, with a cap on the within-slice correlation.
     design_candidates: int = 200
     max_within_slice_correlation: float = 0.20
-    output_path: Path = Path("hysys_dataset.csv")
+    output_path: Path = Path("data/hysys_dataset.csv")
 
     # Retrofit of an existing straight-run unit: the equipment caps the pressure, and below 2500 kPa the flowsheet
     # does not converge. The inlet stays at or below 310 C because the coker olefins heat the bed.
@@ -1426,7 +1426,7 @@ def main() -> None:
         spreadsheet_calculations="CALCULATIONS",
     )
     constants = ProcessConstants(sr_flow_baseline_m3_h=160.0)
-    config = SamplingConfig(num_samples=4000, output_path=Path("hysys_dataset.csv"))
+    config = SamplingConfig(num_samples=4000, output_path=Path("data/hysys_dataset.csv"))
     pipeline = DatasetGenerator(tags, constants, config)
     pipeline.run()
 
