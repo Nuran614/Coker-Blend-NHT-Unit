@@ -1,6 +1,6 @@
 {
   "title": "Data and code: least-energy operation of a coker-blended naphtha hydrotreater",
-  "upload_type": "software",
+  "upload_type": "dataset",
   "description": "Aspen HYSYS dataset of 3,991 steady states of a naphtha hydrotreater that co-processes coker naphtha, the HYSYS case, trained ReLU surrogate networks, result tables and the code that finds the least-energy operation for each coker share.",
   "creators": [
     {
@@ -21,5 +21,7 @@
     "ReLU surrogate",
     "conformal prediction",
     "mixed-integer linear programming"
-  ]
+  ],
+  "license": "cc-by-4.0",
+  "notes": "Code (*.py, ML.ipynb, src/, analysis/, tests/) is under the MIT licence; data, HYSYS case, networks and result tables are under CC BY 4.0."
 }

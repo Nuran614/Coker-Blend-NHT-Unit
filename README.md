@@ -36,8 +36,10 @@ Cell 6 sends the optimisation problems to CPLEX on the NEOS server, which needs 
 
 ## Citation
 
-See `CITATION.cff`. The DOI of each release is on Zenodo.
+See `CITATION.cff`.
 
 ## Licence
 
-To be added.
+Code (`*.py`, `ML.ipynb`, `src/`, `analysis/`, `tests/`): MIT, see `LICENSE`. Data, HYSYS case, networks and
+result tables (`data/`, `hysys_case/`, `exported_models/`, `reports_methodology/`): CC BY 4.0, see `LICENSE-DATA`.
+Use of the data requires citation as given in `CITATION.cff`.

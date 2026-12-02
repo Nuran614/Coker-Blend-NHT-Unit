@@ -10,3 +10,7 @@ authors:
     given-names: Nazila
     orcid: "https://orcid.org/0000-0001-8497-6817"
     affiliation: "Azerbaijan State Oil and Industry University"
+license:
+  - CC-BY-4.0
+  - MIT
+type: dataset

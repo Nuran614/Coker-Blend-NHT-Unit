@@ -2,7 +2,7 @@
   "created_utc": "2026-11-07T09:22:31+00:00",
   "assay": "Azeri Light-2016 (AspenTech characterisation, Azerilight_2016.xlsx)",
   "hysys_version": "Aspen HYSYS Version 12.1 (39.0)",
-  "case_file": "C:\\Users\\lenovo\\Prediction Simulation.hsc",
+  "case_file": "Prediction Simulation.hsc",
   "case_file_sha256": "b31f0dfe54af3ef67ab2e6b5faac6452d3624d9c97310483f1497ca7bc85104a",
   "design_fingerprint": "e6f2e37b92f12832804f1e1ae8d81105fb624bf272d4f700ced817d9ef1a7c62",
   "config": {
