@@ -15,5 +15,5 @@ ipykernel==6.31.0      # runs ML.ipynb in Jupyter
 pytest==8.4.2
 ruff==0.16.7
 
-# WINCOM.py drives Aspen HYSYS through its COM interface and runs only on Windows with HYSYS installed.
+# WINCOM.py and HYSYS_RESIM.py drive Aspen HYSYS through its COM interface and run only on Windows with HYSYS installed.
 pywin32>=306; platform_system == "Windows"

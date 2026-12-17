@@ -78,9 +78,11 @@ class FigureWriter:
     """
     def __init__(
         self, figures_dir: str | Path, record_path: str | Path, min_font_pt: float, base_provenance: dict[str, Any],
-        min_line_pt: float = 0.3, *, fresh: bool = False,
+        min_line_pt: float = 0.3, *, fresh: bool = False, png_dir: str | Path | None = None,
     ) -> None:
         self.figures_dir, self.record_path = Path(figures_dir), Path(record_path)
+        # Optional PNG copies for the Markdown report; the PDF stays the article figure.
+        self.png_dir = None if png_dir is None else Path(png_dir)
         if fresh:
             self.record_path.unlink(missing_ok=True)
         self.min_font_pt, self.min_line_pt = min_font_pt, min_line_pt
@@ -96,6 +98,9 @@ class FigureWriter:
             raise ValueError(f"{name} violates the artwork rules: {check}")
         self.figures_dir.mkdir(parents=True, exist_ok=True)
         fig.savefig(self.figures_dir / f"{name}.pdf", format="pdf", dpi=1000, metadata={"CreationDate": None})
+        if self.png_dir is not None:
+            self.png_dir.mkdir(parents=True, exist_ok=True)
+            fig.savefig(self.png_dir / f"{name}.png", format="png", dpi=200, facecolor="white")
         plt.close(fig)
         record = json.loads(self.record_path.read_text(encoding="utf-8")) if self.record_path.exists() else {}
         record.update(self.base_provenance)

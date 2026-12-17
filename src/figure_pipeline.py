@@ -29,8 +29,9 @@ def hysys_id(kind: str, network: str, form: str, w: float, delta: float = float(
     return f"{kind}_{network}_{form}_{int(w)}" + ("" if np.isnan(delta) else f"_d{delta:.4f}")
 
 
-def draw_figures(only: Iterable[str] | None = None) -> None:
-    """Draw the figures with keys `only` (all when None); a figure whose input files are missing is skipped."""
+def draw_figures(only: Iterable[str] | None = None, png_dir: str | Path | None = None) -> None:
+    """Draw the figures with keys `only` (all when None); a figure whose input files are missing is skipped.
+    With png_dir, a PNG copy of each figure goes there as well."""
     import matplotlib
     import matplotlib.pyplot as plt
     import scipy
@@ -58,7 +59,7 @@ def draw_figures(only: Iterable[str] | None = None) -> None:
     figures = viz.FigureWriter(paths.figures_dir, reports / "figure_provenance.json", min_font_pt=style.font_size_pt,
                                base_provenance={"dataset": raw_path.name, "dataset_sha256": file_sha256(raw_path),
                                                 "environment": environment},
-                               fresh=only is None)
+                               fresh=only is None, png_dir=png_dir)
     width = style.text_width_mm
     in_cols, out_names = list(config.input_cols), list(config.output_cols)
     display_units = dict(viz.DISPLAY_UNITS)
